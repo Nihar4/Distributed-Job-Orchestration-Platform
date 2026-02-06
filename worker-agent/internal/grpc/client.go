@@ -22,11 +22,15 @@ type Client struct {
 
 // NewClient creates a new gRPC client
 func NewClient(controlPlane, workerID string, exec *executor.Executor) (*Client, error) {
-	conn, err := grpc.Dial(
+	// Create connection with timeout context
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	conn, err := grpc.DialContext(
+		ctx,
 		controlPlane,
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
 		grpc.WithBlock(),
-		grpc.WithTimeout(10*time.Second),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to connect to control plane: %w", err)
