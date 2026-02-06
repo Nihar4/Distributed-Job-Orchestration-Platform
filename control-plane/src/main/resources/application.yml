@@ -1,0 +1,35 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: control-plane
+
+# Etcd Configuration
+etcd:
+  endpoints: ${ETCD_ENDPOINTS:http://localhost:2379}
+  lease-ttl: 10
+
+# Orchestrator Configuration
+orchestrator:
+  node-id: ${ORCHESTRATOR_NODE_ID:node-1}
+
+# Scheduler Configuration
+scheduler:
+  hash-ring-replicas: 150
+  rebalance-threshold: 0.1
+
+# gRPC Configuration
+grpc:
+  port: 9090
+
+# Actuator for Prometheus metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    export:
+      prometheus:
+        enabled: true

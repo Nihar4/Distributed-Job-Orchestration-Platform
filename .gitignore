@@ -1,0 +1,39 @@
+# Dependencies
+target/
+*.jar
+*.class
+
+# Go
+worker-agent/worker-agent
+*.exe
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Docker
+docker-compose.override.yml
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Monitoring data
+prometheus-data/
+grafana-data/
+etcd-data/

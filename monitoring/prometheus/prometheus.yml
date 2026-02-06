@@ -1,0 +1,32 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files: []
+
+scrape_configs:
+  # Control Plane metrics
+  - job_name: 'control-plane'
+    static_configs:
+      - targets: ['control-plane:8081']
+    metrics_path: '/actuator/prometheus'
+
+  # Worker Agent metrics
+  - job_name: 'worker-agents'
+    static_configs:
+      - targets: ['worker-1:9100', 'worker-2:9100', 'worker-3:9100']
+
+  # Etcd metrics
+  - job_name: 'etcd'
+    static_configs:
+      - targets: ['etcd:2379']
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

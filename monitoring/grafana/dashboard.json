@@ -1,0 +1,155 @@
+{
+    "annotations": {
+        "list": []
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "id": 1,
+    "links": [],
+    "liveNow": false,
+    "panels": [
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 0
+            },
+            "id": 1,
+            "title": "Jobs Scheduled (Total)",
+            "type": "stat",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "jobs_scheduled_total",
+                    "refId": "A"
+                }
+            ]
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 0
+            },
+            "id": 2,
+            "title": "Jobs Completed (Total)",
+            "type": "stat",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "jobs_completed_total",
+                    "refId": "A"
+                }
+            ]
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 8
+            },
+            "id": 3,
+            "title": "Active Workers",
+            "type": "gauge",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "worker_count",
+                    "refId": "A"
+                }
+            ]
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 12,
+                "y": 8
+            },
+            "id": 4,
+            "title": "Job Scheduling Latency",
+            "type": "graph",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "histogram_quantile(0.99, job_scheduling_latency_bucket)",
+                    "legendFormat": "p99",
+                    "refId": "A"
+                },
+                {
+                    "expr": "histogram_quantile(0.95, job_scheduling_latency_bucket)",
+                    "legendFormat": "p95",
+                    "refId": "B"
+                },
+                {
+                    "expr": "histogram_quantile(0.50, job_scheduling_latency_bucket)",
+                    "legendFormat": "p50",
+                    "refId": "C"
+                }
+            ]
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 16
+            },
+            "id": 5,
+            "title": "Jobs per Second (Throughput)",
+            "type": "graph",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "rate(jobs_scheduled_total[1m])",
+                    "legendFormat": "Scheduled",
+                    "refId": "A"
+                },
+                {
+                    "expr": "rate(jobs_completed_total[1m])",
+                    "legendFormat": "Completed",
+                    "refId": "B"
+                }
+            ]
+        },
+        {
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 24
+            },
+            "id": 6,
+            "title": "Etcd Leader Elections",
+            "type": "graph",
+            "datasource": "Prometheus",
+            "targets": [
+                {
+                    "expr": "etcd_leader_elections_total",
+                    "refId": "A"
+                }
+            ]
+        }
+    ],
+    "schemaVersion": 38,
+    "style": "dark",
+    "tags": [
+        "orchestrator"
+    ],
+    "templating": {
+        "list": []
+    },
+    "time": {
+        "from": "now-1h",
+        "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "",
+    "title": "Job Orchestration Dashboard",
+    "uid": "orchestrator-main",
+    "version": 1
+}
